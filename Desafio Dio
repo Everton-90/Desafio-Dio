@@ -1,0 +1,54 @@
+voice-chatgpt-dio
+│
+├── app.py
+├── chatgpt_api.py
+├── speech_to_text.py
+├── text_to_speech.py
+├── requirements.txt
+├── .env.example
+└── README.md
+
+import streamlit as st
+from speech_to_text import transcribe_audio
+from chatgpt_api import ask_chatgpt
+from text_to_speech import speak_text
+
+st.title("🎤 Assistente de Voz com IA")
+
+audio_file = st.file_uploader("Envie um áudio", type=["wav","mp3"])
+
+if audio_file:
+
+    st.audio(audio_file)
+
+    text = transcribe_audio(audio_file)
+
+    st.write("Você disse:")
+    st.success(text)
+
+    response = ask_chatgpt(text)
+
+    st.write("Resposta da IA:")
+    st.info(response)
+
+    speak_text(response)
+
+openai
+whisper
+gtts
+streamlit
+python-dotenv
+
+pip install -r requirements.txt
+streamlit run app.py
+http://localhost:8501
+
+🎤 Assistente de Voz com IA
+
+[ Upload de áudio ]
+
+Você disse:
+"Qual a capital do Japão?"
+
+Resposta da IA:
+"A capital do Japão é Tóquio."
